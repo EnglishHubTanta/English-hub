@@ -1,0 +1,23 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ENGLISH HUB – SECOND YEAR</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet"><style>:root{--bg:#eef3f1;--sf:#fff;--ink:#12211e;--mut:#4c5f5a;--ln:#c9d8d3;--t:#0d6e63;--td:#084c44;--ts:#d7ebe6}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.7}.w{max-width:1000px;margin:auto;padding:18px 14px 46px}h1,h2,h3{font-family:Cairo,sans-serif;margin:0}.p{background:var(--td);color:#f2faf7;border-radius:20px;padding:26px 22px;position:relative;overflow:hidden}.p:after{content:"";position:absolute;inset-inline-end:-70px;top:-70px;width:210px;height:210px;border-radius:50%;border:32px solid rgba(233,164,38,.28)}.p h1{font-size:clamp(26px,6vw,40px);font-weight:900;position:relative;z-index:1}.sb{margin:6px 0 0;font-size:14px;opacity:.85;position:relative;z-index:1}.st{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;position:relative;z-index:1}.st span{background:rgba(255,255,255,.12);border-radius:12px;padding:8px 14px;font-size:13px}.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));margin-top:16px}.c{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:14px}.hd{display:flex;align-items:center;gap:10px;margin-bottom:8px}.av{width:36px;height:36px;border-radius:50%;background:var(--ts);color:var(--t);display:grid;place-items:center;font-weight:900;font-family:Cairo,sans-serif;flex:0 0 auto}.c h3{font-size:15px}.r{display:flex;gap:8px;align-items:flex-start;border-top:1px solid #e8efec;padding-top:8px;margin-top:8px;font-size:13.5px}.r:first-of-type{border-top:0;margin-top:0;padding-top:0}.tg{background:var(--ts);color:var(--t);border-radius:8px;padding:1px 8px;font-size:11.5px;font-weight:700;flex:0 0 auto}.mu{color:var(--mut);font-size:13px}.sm{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:16px;margin-top:18px}.sm h2{font-size:16px;margin-bottom:8px}.sm ul{margin:0;padding-inline-start:18px;font-size:14px}.sm li{margin:4px 0}footer{text-align:center;font-size:12px;color:var(--mut);padding:22px 0 0}</style></head><body><div class="w"><div class="p"><h1>ENGLISH HUB – SECOND YEAR</h1><p class="sb">دليل مواد الفرقة الثانية – قسم اللغة الإنجليزية – كلية الآداب – جامعة طنطا</p><div class="st"><span>📚 ١٠ مواد</span><span>🗓️ الترم الأول</span></div></div><div class="g" id="g"></div><div class="sm"><h2>الخلاصة</h2><ul id="s"></ul></div><footer>ENGLISH HUB – SECOND YEAR</footer></div><script>
+var D=[
+{n:"دراسات لغوية",r:[]},
+{n:"مسرحية",r:[]},
+{n:"رواية",r:[]},
+{n:"أدب أطفال",r:[]},
+{n:"أدب بوليسي",r:[]},
+{n:"أدب كلاسيكي",r:[]},
+{n:"شعر",r:[]},
+{n:"المجتمع المصري المعاصر",r:[]},
+{n:"تاريخ مصر الحديث",r:[]},
+{n:"علم النفس العام",r:[]}
+];
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var g=document.getElementById("g");
+D.forEach(function(o){var c=el("div","c"),h=el("div","hd");h.appendChild(el("div","av",o.n.trim().charAt(0)));h.appendChild(el("h3",null,o.n));c.appendChild(h);
+if(!o.r||!o.r.length){c.appendChild(el("div","mu","التفاصيل هتتضاف هنا."))}
+else{o.r.forEach(function(x){var r=el("div","r");r.appendChild(el("span","tg",x[0]));r.appendChild(el("div",null,x[1]));c.appendChild(r)})}
+g.appendChild(c)});
+var s=document.getElementById("s");
+D.forEach(function(o){if(!o.r||!o.r.length)return;var li=el("li");li.appendChild(el("b",null,o.n+" : "));li.appendChild(document.createTextNode(o.r.map(function(x){return x[0]+" "+x[1]}).join(" — ")));s.appendChild(li)});
+if(!s.children.length)s.appendChild(el("li","mu","لسه مفيش معلومات. ابعتلي تفاصيل أي مادة وأنا أملّيها."));
+</script></body></html>
