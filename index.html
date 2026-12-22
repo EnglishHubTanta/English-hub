@@ -888,7 +888,7 @@ body{font-size:14.5px;line-height:1.72}
   .brand-txt strong{font-size:12.5px}
   .brand-txt small{font-size:10px}
   .icon-btn{width:34px;height:34px;border-radius:10px}
-  .wrap{padding:12px 11px 96px}
+  .wrap{padding:12px 11px 112px}
   .hero{padding:20px 16px 16px;border-radius:20px}
   .eyebrow{font-size:9.5px;padding:4px 9px;letter-spacing:.11em}
   .hero-title{font-size:26px;margin-top:12px}
@@ -963,7 +963,7 @@ body{font-size:14.5px;line-height:1.72}
   .comm-table{min-width:0;width:100%;font-size:11.5px}
   .comm-table th,.comm-table td{padding:7px 6px}
   .comm-pill{font-size:11.5px;padding:1px 7px}
-  .dedication{padding:16px 14px;border-radius:18px;margin-top:22px}
+  .dedication{padding:16px 18px 20px;border-radius:18px;margin-top:22px}
   .dedication p{font-size:13px;line-height:1.8}
   .wa{width:46px;height:46px;bottom:14px;left:12px}
   .wa svg{width:22px;height:22px}
@@ -1576,11 +1576,19 @@ function toggleDone(id){
 }
 
 function getRank(c){
-  if(c >= SYLLABUS.length) return {title:"لا دا انت تمسك ليدر الدفعة بقا", badge:"ليدر الدفعة", emoji:"👑"};
-  if(c >= 6) return {title:"دحيح برو ماكس", badge:"دحيح برو ماكس", emoji:"🔥"};
-  if(c >= 3) return {title:"دحيح أوي", badge:"دحيح أوي", emoji:"⭐"};
-  if(c >= 1) return {title:"دحيح", badge:"دحيح", emoji:"🎉"};
-  return null;
+  var map = {
+    1: {title:"بداية موفقة", badge:"بداية موفقة", emoji:"✨"},
+    2: {title:"ولا ي ولا", badge:"ولا ي ولا", emoji:"😎"},
+    3: {title:"دحيح", badge:"دحيح", emoji:"🎉"},
+    4: {title:"دحيح أوي", badge:"دحيح أوي", emoji:"⭐"},
+    5: {title:"مجرم", badge:"مجرم", emoji:"🔥"},
+    6: {title:"قاتل", badge:"قاتل", emoji:"⚡"},
+    7: {title:"سفاح", badge:"سفاح", emoji:"💥"},
+    8: {title:"امتياز وش", badge:"امتياز وش", emoji:"🏆"},
+    9: {title:"مكانك فين عشان تغششني", badge:"مكانك فين عشان تغششني", emoji:"😂"}
+  };
+  if(c >= 9) return map[9];
+  return map[c] || null;
 }
 
 function buildProgressCard(){
@@ -1641,18 +1649,6 @@ function renderView(){
     }
     html += '</div>';
 
-    html += '<div class="comm-table-wrap"><h3>توزيع جميع اللجان</h3>' +
-      '<table class="comm-table"><thead><tr><th>أرقام الجلوس</th><th>النوع</th><th>رقم اللجنة</th><th>مكان اللجنة</th></tr></thead><tbody>' +
-      COMMITTEES.map(function(c){
-        var isHi = res && res.comm && res.comm.num === c.num;
-        return '<tr class="' + (isHi ? 'hi' : '') + '">' +
-          '<td dir="ltr" style="text-align:right">' + c.min + ' – ' + c.max + '</td>' +
-          '<td>' + (c.type === "انتساب" ? '<span class="badge essay">انتساب</span>' : 'انتظام') + '</td>' +
-          '<td><span class="comm-pill">' + c.num + '</span></td>' +
-          '<td>' + esc(c.loc) + '</td>' +
-        '</tr>';
-      }).join("") +
-      '</tbody></table></div>';
   }
   else   if(state.tab === "f"){
     var filtered = FINALS.filter(function(x){
