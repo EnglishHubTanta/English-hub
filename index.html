@@ -869,6 +869,106 @@ html[data-theme="dark"] .qa-q{color:var(--gold-bright)}
 }
 html[data-theme="dark"] .comm-pill{color:var(--gold-bright)}
 
+
+/* Compact Mobile-First Sizing & Zero Horizontal Overflow */
+html,body{overflow-x:hidden;max-width:100%}
+body{font-size:14.5px;line-height:1.72}
+.wrap{max-width:820px;padding:16px 14px 112px}
+.topbar-in{max-width:820px;padding:8px 14px}
+.item-card,.syl-block,.qa-item,.seat-portal-card,.seat-search-card,.comm-table-wrap,.spotlight,.hero,.bcard{max-width:100%;overflow-wrap:break-word}
+.search-box{min-width:0}
+.seat-inp{min-width:0}
+.spot-body{min-width:0}
+.seat-loc-info{min-width:0}
+
+@media (max-width:680px){
+  body{font-size:13.5px;line-height:1.68}
+  .topbar-in{padding:8px 12px;gap:8px}
+  .brand-mark{width:30px;height:30px;border-radius:9px;font-size:11.5px}
+  .brand-txt strong{font-size:12.5px}
+  .brand-txt small{font-size:10px}
+  .icon-btn{width:34px;height:34px;border-radius:10px}
+  .wrap{padding:12px 11px 96px}
+  .hero{padding:20px 16px 16px;border-radius:20px}
+  .eyebrow{font-size:9.5px;padding:4px 9px;letter-spacing:.11em}
+  .hero-title{font-size:26px;margin-top:12px}
+  .gold-rule{width:44px;margin-top:10px}
+  .hero-desc{font-size:13px;line-height:1.7;margin-top:10px}
+  .hero-stats{gap:8px;margin-top:16px;padding-top:14px}
+  .hstat{padding:9px 10px;border-radius:12px}
+  .hstat small{font-size:10.5px}
+  .hstat strong{font-size:14.5px}
+  .hstat .sub{font-size:10.5px}
+  .spotlight{margin-top:12px;padding:14px;border-radius:18px;gap:12px}
+  .spot-body h2{font-size:17px}
+  .spot-meta{font-size:12px;gap:4px 10px}
+  .cd-box{min-width:48px;padding:6px 6px 4px;border-radius:11px}
+  .cd-box strong{font-size:17px}
+  .cd-box small{font-size:9.5px}
+  .spot-cta{padding:9px 14px;font-size:13px;border-radius:12px}
+  .sec-label{margin:20px 2px 10px}
+  .sec-label h2{font-size:14.5px}
+  .sec-label span{font-size:11px}
+  .bento{gap:10px}
+  .bcard{padding:14px;border-radius:18px;gap:11px}
+  .bicon{width:40px;height:40px;border-radius:12px}
+  .bicon svg{width:19px;height:19px}
+  .bcard-body h3{font-size:16.5px}
+  .bcard-body p{font-size:12.5px;line-height:1.55}
+  .bcard-foot{padding-top:9px;font-size:11.5px}
+  .bstatus{font-size:10.5px;padding:2px 8px}
+  .view-nav{gap:8px;margin-bottom:12px}
+  .back-btn{padding:6px 11px;font-size:12.5px}
+  .seg-tabs{width:100%;padding:3px;border-radius:12px;gap:3px}
+  .seg-tab{padding:5px 9px;font-size:11.5px;border-radius:8px}
+  .view-head{padding:14px;border-radius:18px;margin-bottom:12px;gap:8px}
+  .view-head h1{font-size:19px}
+  .view-head p{font-size:12.5px}
+  .prog-card{padding:11px 13px;border-radius:14px;margin-bottom:12px}
+  .prog-top{font-size:12px;gap:6px;flex-wrap:wrap}
+  .toolbar{gap:8px;margin-bottom:12px}
+  .search-box input{padding:8px 34px 8px 11px;font-size:13px;border-radius:12px}
+  .chip-btn{padding:5px 10px;font-size:11.5px}
+  .cards-grid{gap:10px}
+  .item-card{padding:12px 13px;border-radius:16px}
+  .item-title{font-size:15.5px}
+  .item-dr{font-size:12px}
+  .item-desc{font-size:13px;line-height:1.7}
+  .exam-row{gap:10px}
+  .date-tile{flex:0 0 54px;padding:7px 4px;border-radius:12px}
+  .date-tile .d-num{font-size:18px}
+  .date-tile .d-mon,.date-tile .d-day{font-size:10px}
+  .chk-btn{padding:4px 9px;font-size:11px}
+  .badge{font-size:11px;padding:2px 8px}
+  .syl-block{padding:10px 11px;border-radius:12px;font-size:12.5px;line-height:1.7}
+  .syl-lbl{font-size:11.5px}
+  .term-chip,.ar-chip{font-size:11.5px;padding:4px 8px;border-radius:8px}
+  .qa-item{padding:10px 11px;border-radius:12px}
+  .qa-q{font-size:12.5px}
+  .qa-a{font-size:12px;line-height:1.62}
+  .seat-portal-card{padding:15px;border-radius:18px;gap:12px}
+  .seat-portal-card h2{font-size:17px}
+  .seat-portal-card p{font-size:12.5px}
+  .seat-link-btn{width:100%;justify-content:center;padding:10px 14px;font-size:13px}
+  .seat-search-card{padding:14px;border-radius:18px}
+  .seat-search-card h2{font-size:16.5px}
+  .seat-inp{font-size:15px;padding:10px 12px}
+  .seat-go{padding:10px 16px;font-size:13px}
+  .seat-result{padding:13px;border-radius:14px;gap:11px}
+  .seat-num-badge{min-width:68px;padding:8px 10px;border-radius:12px}
+  .seat-num-badge strong{font-size:22px}
+  .seat-loc-info .seat-loc-title{font-size:15px}
+  .comm-table-wrap{padding:12px;border-radius:16px}
+  .comm-table-wrap h3{font-size:14.5px;margin-bottom:8px}
+  .comm-table{min-width:0;width:100%;font-size:11.5px}
+  .comm-table th,.comm-table td{padding:7px 6px}
+  .comm-pill{font-size:11.5px;padding:1px 7px}
+  .dedication{padding:16px 14px;border-radius:18px;margin-top:22px}
+  .dedication p{font-size:13px;line-height:1.8}
+  .wa{width:46px;height:46px;bottom:14px;left:12px}
+  .wa svg{width:22px;height:22px}
+}
+
 </style>
 </head>
 <body>
@@ -1035,7 +1135,7 @@ var SYLLABUS = [
     dateNote:"السبت 26 ديسمبر",
     blocks:[
       {lbl:"جزء د. مي عباس", text:"لحد صفحة 44."},
-      {lbl:"شكل امتحان د. مي (مقالي — 36 درجة)", text:"سؤال مقالي واحد بـ 36 درجة: هيجيلك 3 مواضيع تختار منهم سؤال واحد فقط.", imp:true,
+      {lbl:"شكل امتحان د. مي (مقالي — 36 درجة + MCQ)", text:"سؤال مقالي واحد بـ 36 درجة (هيجيلك 3 مواضيع تختار منهم سؤال واحد فقط) + أسئلة اختيار من متعدد (MCQ).", imp:true,
        readMoreLabel:"عرض أسئلة المقال (3 مواضيع)",
        qa:[
          {q:"ONLY ONE of the following essay questions (36 marks):", a:"Choose one of the three topics below:"},
@@ -1117,7 +1217,7 @@ var SYLLABUS = [
     blocks:[
       {lbl:"المنهج", text:"لحد آخر مسرحية أوثيلو (Othello) — لحد صفحة 258."},
       {lbl:"شكل الامتحان", imp:true,
-       text:"20 سؤال اختيار من متعدد (MCQ) كل سؤال بدرجتين + المقالي: 3 أسئلة تختار منهم 2، وهما عن الشخصيات دي:",
+       text:"20 سؤال اختيار من متعدد (MCQ) كل سؤال بدرجة واحدة + المقالي: 3 أسئلة تختار منهم 2، وهما عن الشخصيات دي:",
        terms:[["Othello", true],["Desdemona", true],["Iago", true]]}
     ]
   },
@@ -1127,7 +1227,7 @@ var SYLLABUS = [
     blocks:[
       {lbl:"المنهج", text:"أول 88 صفحة من الكتاب."},
       {lbl:"شكل الامتحان", imp:true,
-       text:"20 سؤال اختيار من متعدد (MCQ) كل سؤال بدرجتين + المقالي: سؤالين تختار منهم 1 (أو 3 تختار منهم 2)، وهما عن:",
+       text:"20 سؤال اختيار من متعدد (MCQ) كل سؤال بدرجة واحدة + المقالي: سؤالين تختار منهم 1 (أو 3 تختار منهم 2)، وهما عن:",
        terms:[["Joseph", true],["Adams", true]],
        note:"احفظ الاتنين وخليك في السليم!"}
     ]
