@@ -1211,6 +1211,13 @@ html[data-theme="dark"] .lmn-feats span{color:var(--gold-bright)}
   .lmn-fab .lmn-mascot-wrap{width:36px;height:36px;flex:0 0 36px}
 }
 
+
+.lmn-typing{display:inline-flex;align-items:center;gap:4px;padding:4px 2px}
+.lmn-typing i{width:6px;height:6px;border-radius:50%;background:var(--mut);display:block;animation:lmnDot 1.1s infinite ease-in-out}
+.lmn-typing i:nth-child(2){animation-delay:.18s}
+.lmn-typing i:nth-child(3){animation-delay:.36s}
+@keyframes lmnDot{0%,80%,100%{transform:scale(.6);opacity:.45}40%{transform:scale(1);opacity:1}}
+
 </style>
 </head>
 <body>
@@ -2454,7 +2461,59 @@ setInterval(updateCountdown, 30000);
 var initHash = (location.hash || "").replace("#","");
 if({l:1,f:1,m:1,s:1,o:1}[initHash]) openTab(initHash);
 
-/* === LAMONA SMART ASSISTANT ENGINE === */
+/* === LAMONA / WENDY SMART ASSISTANT ENGINE === */
+// الصق رابط Cloudflare Worker هنا لتفعيل ردود Gemini الحية على أي سؤال (لو سيبته فاضي هيشتغل الرد المحلي الذكي تلقائياً)
+var WENDY_API_URL = "https://raspy-base-b970.ashrafadel151ss.workers.dev";
+var _lmnHistory = [];
+
+function lmnFmtReply(txt){
+  return esc(txt)
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\n/g, "<br>");
+}
+
+function lmnShowTyping(){
+  var box = document.getElementById("lmnMsgs");
+  var div = document.createElement("div");
+  div.className = "lmn-msg bot";
+  div.id = "lmnTypingBubble";
+  div.innerHTML = '<span class="lmn-typing"><i></i><i></i><i></i></span>';
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+function lmnHideTyping(){
+  var el = document.getElementById("lmnTypingBubble");
+  if(el && el.parentNode) el.parentNode.removeChild(el);
+}
+
+async function lmnAskRemote(raw, fallbackFn){
+  if(!WENDY_API_URL){ fallbackFn(); return; }
+  lmnShowTyping();
+  try{
+    var resp = await fetch(WENDY_API_URL, {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({ message: raw, history: _lmnHistory.slice(-6) })
+    });
+    var data = await resp.json();
+    lmnHideTyping();
+    if(data && data.reply){
+      _lmnHistory.push({role:"user", text:raw});
+      _lmnHistory.push({role:"model", text:data.reply});
+      var isSummary = /ملخص|تلخيص|جروب الدفعة/.test(data.reply);
+      lmnAddMsg(lmnFmtReply(data.reply), "bot", isSummary ? {
+        label:"كلم أشرف على واتساب ↗",
+        run:function(){ window.open("https://wa.me/201554848609", "_blank", "noopener"); }
+      } : null);
+    } else {
+      fallbackFn();
+    }
+  }catch(e){
+    lmnHideTyping();
+    fallbackFn();
+  }
+}
+
 function lmnNorm(t){
   return toEnDigits(t) !== "" && /^[0-9٠-٩\s]+$/.test(String(t||"").trim())
     ? String(t).trim()
@@ -2499,11 +2558,42 @@ function jumpToSyllabus(sid, opts){
   }, 160);
 }
 
+function lmnIsGibberish(raw){
+  var t = String(raw || "").trim();
+  if(!t) return false;
+  // Pure symbols or emojis
+  if(!/[a-zA-Z\u0600-\u06FF0-9٠-٩]/.test(t)) return true;
+  // Repeated same char 4+ times like "هههههه" or "asdfghj" or "ااااا"
+  if(/(.)\1{3,}/.test(t)) return true;
+  // Very long single token with no spaces (keyboard mash like "lkjhgfdsa")
+  var words = t.split(/\s+/);
+  if(words.length === 1 && t.length >= 10 && !/^(https?|detective|children|pragmatics|linguistics|aristotle|desdemona|committee|characterization)$/.test(t.toLowerCase())) return true;
+  return false;
+}
+
 function lmnReply(raw){
   var q = lmnNorm(raw);
   if(!q) return;
 
-  // 1. Direct Seat Number (any 4-digit number)
+  var WA_URL = "https://wa.me/201554848609";
+  var offTopicAction = {
+    label:"كلم أشرف على واتساب ↗",
+    run:function(){ window.open(WA_URL, "_blank", "noopener"); }
+  };
+
+  // 0. Absurd / totally non-study fantasy requests -> Aladdin's lamp!
+  if(/فلوس|مليون|مليار|دولار|عربي[هة]|سيار[هة]|اتجوز|جواز|خطوب|(^|\s)حب(\s|$)|مرتبط|سنجل|بنت|ولد|طبخ|اكل|كشري|بيتزا|برجر|شاورما|جعان|شبعان|سفر|امريكا|اوروبا|دبي|فيلم|مسلسل|نتفلكس|ماتش|كور[هة]|اهلي|زمالك|ريال|برشلون|لعب[هة]|ببجي|فيفا|اغني[هة]|مهرجان|نكت[هة]|سحر|فانوس|اطير|اختفي|توقعات|ابراج|برج|طقس|جو|شتا|صيف|شغل|مرتب|راتب|ايفون|تليفون|موبايل|هدي[هة]|عيد ميلاد|هكر|باسورد|تهكير|انام|زهقان|قرفان|فلان|دولاب|بنطلون|شوز|كوتشي|قهو[هة]|شاي/.test(q)){
+    lmnAddMsg("انت كدا عايز فانوس علاء الدين، اجري العب بعيد 🪔😂", "bot");
+    return;
+  }
+
+  // 1. Thanks / compliments
+  if(/شكرا|متشكر|تسلم|عاشت|برافو|شاطر|جامد|حلو[هة]|جميل[هة]|ممتاز|thank|thx|love you|بحبك/.test(q)){
+    lmnAddMsg("تحت أمرك دايماً يا صديقي! 🦋 ربنا يوفقك وتقفل كل المواد امتياز بإذن الله.", "bot");
+    return;
+  }
+
+  // 2. Direct Seat Number (any 4-digit number)
   var dMatch = String(raw).replace(/[٠-٩]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).match(/\b\d{4}\b/);
   if(dMatch){
     var num = dMatch[0];
@@ -2514,7 +2604,7 @@ function lmnReply(raw){
         run:function(){ state.seatQuery = String(r.seat); openTab("l"); }
       });
     } else {
-      lmnAddMsg("الرقم <strong>" + num + "</strong> مش موجود في اللجان المسجلة (انتظام: 1201–1291 | انتساب: 5101–5119). تقدر تدخل تراجع رقمك من بوابة جامعة طنطا.", "bot", {
+      lmnAddMsg("الرقم <strong>" + num + "</strong> مش موجود في اللجان المسجلة (انتظام: 1201–1291 | انتساب: 5101–5119). تقدر تتأكد من رقمك من بوابة جامعة طنطا أو تكلم أشرف ليدر الدفعة على واتساب.", "bot", {
         label:"افتح قسم رقم الجلوس ←",
         run:function(){ openTab("l"); }
       });
@@ -2522,8 +2612,14 @@ function lmnReply(raw){
     return;
   }
 
-  // 2. Progress / Rank
-  if(/خلصت|تقدم|لقبي|مستوا|انجزت|مذاكر/.test(q)){
+  // 3. Summaries / PDFs / Notes for ANY subject -> WhatsApp batch group!
+  if(/ملخص|تلخيص|pdf|بي دي اف|مذكر|ورق|مراجع|سلايد|باوربوينت|ماتريال|material|summar|notes|محاضر|ريكورد|تسجيل|شيت محلول|حل الشيت/.test(q)){
+    lmnAddMsg("الملخص موجود على <strong>جروب الدفعة على واتساب</strong>! 📲<br>ولو معرفتش توصل له كلم <strong>أشرف ليدر الدفعة</strong> على واتساب وهيبعتهولك.", "bot", offTopicAction);
+    return;
+  }
+
+  // 4. Progress / Rank
+  if(/خلصت|تقدم|لقبي|مستوا|انجزت|مذاكر|كام ماد/.test(q)){
     var c = getDoneCount();
     var rk = getRank(c);
     var msg = c === 0
@@ -2533,17 +2629,17 @@ function lmnReply(raw){
     return;
   }
 
-  // 3. Seat / Committee general
-  if(/جلوس|لجن|مدرج|انتساب|انتظام/.test(q) && !/شفوي/.test(q)){
-    lmnAddMsg("ابعتلي رقم جلوسك (مثلاً <strong>1255</strong> أو <strong>5105</strong>) وهقولك رقم ومكان لجنتك فوراً! أو ادخل القسم مباشرة عشان تشوف رابط بوابة الجامعة.", "bot", {
+  // 5. Seat / Committee general
+  if(/جلوس|لجن|مدرج|انتساب|انتظام|مكاني/.test(q) && !/شفوي/.test(q)){
+    lmnAddMsg("ابعتلي رقم جلوسك (مثلاً <strong>1255</strong> أو <strong>5105</strong>) وهقولك رقم ومكان لجنتك فوراً! أو ادخل القسم عشان تفتح رابط بوابة جامعة طنطا.", "bot", {
       label:"افتح رقم جلوسك ومكان لجنتك ←",
       run:function(){ openTab("l"); }
     });
     return;
   }
 
-  // 4. Next / Upcoming exam
-  if(/الجاي|القادم|امتحاني|اقرب|بكره|السبت/.test(q) && !/كلاسيك|لغو|شعر|مسرح|رواي|تاريخ|نفس|مجتمع|اطفال|بوليس/.test(q)){
+  // 6. Next / Upcoming exam
+  if(/الجاي|القادم|امتحاني|اقرب|بكر[هة]|السبت|اول امتحان/.test(q) && !/كلاسيك|لغو|شعر|مسرح|رواي|تاريخ|نفس|مجتمع|اطفال|بوليس/.test(q)){
     var nx = getNextExam();
     if(nx){
       lmnAddMsg("الامتحان القادم هو <strong>" + esc(nx.subj) + "</strong><br>يوم <strong>" + nx.day + " " + nx.num + " " + nx.mon + "</strong> (11:30 ص – 1:00 م)<br>نظام الامتحان: " + esc(nx.sys), "bot", {
@@ -2556,27 +2652,27 @@ function lmnReply(raw){
     return;
   }
 
-  // 5. Subjects matching
+  // 7. Subjects matching (typo-tolerant Egyptian Arabic & English)
   var rules = [
-    {re:/رواي|novel|جوزيف|joseph|ادامز|adams/, id:"novel",
+    {re:/رواي|روي[هة]|novel|نوفل|جوزيف|joseph|ادامز|adams|سعيد/, id:"novel",
      txt:"<strong>رواية (د. سعيد الجوهري)</strong> — الإثنين 11 يناير<br>• المنهج: أول 88 صفحة من الكتاب.<br>• الامتحان: <strong>20 سؤال MCQ كل سؤال بدرجة واحدة</strong> + مقالي عن <strong>Joseph</strong> و<strong>Adams</strong>."},
-    {re:/مسرح|drama|اوثيلو|othello|ديزدمون|desdemona|ياجو|iago/, id:"drama",
+    {re:/مسرح|drama|درام|اوثيلو|اوتيلو|othello|ديزدمون|desdemona|ياجو|iago/, id:"drama",
      txt:"<strong>مسرحية (د. سعيد الجوهري)</strong> — السبت 9 يناير<br>• المنهج: لحد آخر مسرحية أوثيلو (ص 258).<br>• الامتحان: <strong>20 سؤال MCQ كل سؤال بدرجة واحدة</strong> + مقالي: تختار 2 من 3 (<strong>Othello, Desdemona, Iago</strong>)."},
-    {re:/كلاسيك|حضار|مي|ممدوح|plato|aristotle|افلاطون|ارسطو|catharsis|mimesis/, id:"classic", openPanel:"classic_b1",
+    {re:/كلاسيك|حضار|د\.?\s*مي|دكتور[هة]?\s*مي|(^|\s)مي(\s|$)|ممدوح|plato|aristotle|افلاطون|ارسطو|catharsis|mimesis|classic/, id:"classic", openPanel:"classic_b1",
      txt:"<strong>أدب وحضارة كلاسيكية (د. مي + د. ممدوح)</strong> — السبت 26 ديسمبر<br>• <strong>د. مي:</strong> لحد ص 44 — سؤال مقالي 36 درجة (1 من 3 مواضيع) + <strong>MCQ</strong>.<br>• <strong>د. ممدوح:</strong> ص 6–31، 74–82، 97–103 — MCQ و Complete فقط."},
-    {re:/لغو|برجمات|pragmat|تعريف|فاطم|speech act|diglossia|irony|register/, id:"ling",
+    {re:/لغو|برجمات|براجمات|pragmat|linguist|تعريف|فاطم|speech act|diglossia|irony|register|schemata|expressiv|declarativ/, id:"ling",
      txt:"<strong>دراسات لغوية (د. فاطمة توكل)</strong> — الإثنين 28 ديسمبر<br>• المنهج: البرغماتية (ملف واحد).<br>• الامتحان: <strong>5 MCQ + 7 تعريفات (كل تعريف بـ 5 درجات)</strong>. أول 7 مصطلحات متعلمين بـ ★ مهمين جداً!"},
-    {re:/نفس|psych|فخران/, id:"psych",
+    {re:/علم\s*النفس|علم\s*نفس|سايكو|psych|فخران|(^|\s)نفس(\s|$)/, id:"psych",
      txt:"<strong>علم النفس العام (د. خالد الفخراني)</strong> — الأربعاء 30 ديسمبر<br>• المنهج: أول 4 فصول (<strong>MCQ فقط</strong>).<br>• مهم: ركزوا على <strong>الفصل الثاني والثالث</strong>."},
-    {re:/شعر|poetry|منال|wyatt|spenser|donne|flea|mistress|metaphysical/, id:"poetry",
+    {re:/شعر|poetry|بويتري|منال|wyatt|وايت|spenser|سبنسر|donne|جون دون|flea|mistress|metaphysical/, id:"poetry",
      txt:"<strong>شعر (د. منال عبد السلام)</strong> — السبت 2 يناير<br>• المنهج: أول 112 صفحة.<br>• مقالي <strong>30 درجة</strong> (مقارنة Thomas Wyatt & Edmund Spenser) + <strong>5 MCQ بـ 20 درجة</strong>."},
-    {re:/تاريخ|مصر|غازي|وجيه|امباب|فريزر|محمد علي|1919|دستور|نحاس/, id:"history",
+    {re:/تاريخ|مصر|history|هيستوري|غازي|وجيه|امباب|فريزر|محمد علي|1919|دستور|نحاس|مصطفي كامل/, id:"history",
      txt:"<strong>تاريخ مصر الحديث (د. خالد غازي + د. وجيه)</strong> — الإثنين 4 يناير<br>• النظام: <strong>MCQ فقط</strong>.<br>• هوديك لقائمة الـ 18 حدث وموضوع مهمين من الكتابين!"},
-    {re:/مجتمع|انجي|society/, id:"society",
+    {re:/مجتمع|انجي|society|سوسايت/, id:"society",
      txt:"<strong>المجتمع المصري المعاصر (د. إنجي خيرت)</strong> — الأربعاء 13 يناير<br>• المنهج: أول 4 فصول (<strong>MCQ فقط</strong>).<br>• مهم: ركزوا على <strong>الفصل الثاني</strong>."},
-    {re:/بوليس|detective|red herring|locked.room/, id:"child", childSub:"detective", openPanel:"child_sub_detective",
+    {re:/بوليس|detective|ديتكتيف|red herring|locked.room/, id:"child", childSub:"detective", openPanel:"child_sub_detective",
      txt:"<strong>الأدب البوليسي (د. أمل حمزة)</strong> — السبت 16 يناير<br>• الامتحان: <strong>15 MCQ (بدرجة) + 7 مقالي إجباري (بـ 5 درجات)</strong>.<br>• هفتح لك تبويب الأدب البوليسي والـ 9 أسئلة وإجاباتهم فوراً!"},
-    {re:/اطفال|children|امل|fable/, id:"child", childSub:"children", openPanel:"child_sub_children",
+    {re:/اطفال|children|تشيلدرن|د\.?\s*امل|دكتور[هة]?\s*امل|(^|\s)امل(\s|$)|fable|رمز|symbolism/, id:"child", childSub:"children", openPanel:"child_sub_children",
      txt:"<strong>أدب الأطفال (د. أمل حمزة)</strong> — السبت 16 يناير<br>• الامتحان: <strong>15 MCQ (بدرجة) + 7 مقالي إجباري (بـ 5 درجات)</strong>.<br>• هفتح لك تبويب أدب الأطفال والـ 9 أسئلة وإجاباتهم فوراً!"}
   ];
 
@@ -2591,7 +2687,7 @@ function lmnReply(raw){
     }
   }
 
-  // 6. Sheets / Oral
+  // 8. Sheets / Oral
   if(/شيت/.test(q)){
     lmnAddMsg("تسليم الشيتات خلص ووقته عدّى، بس الأرشيف كله موجود لو عايز تراجعه.", "bot", {label:"افتح أرشيف الشيتات ←", run:function(){ openTab("s"); }});
     return;
@@ -2601,23 +2697,40 @@ function lmnReply(raw){
     return;
   }
 
-  // 7. Table / Schedule
-  if(/جدول|فاينال|مواعيد|ميعاد/.test(q)){
+  // 9. Table / Schedule / Curriculum general
+  if(/جدول|فاينال|مواعيد|ميعاد|امتحان/.test(q)){
     lmnAddMsg("جدول الفاينال فيه الـ 9 مواد مرتبين من 26 ديسمبر لـ 16 يناير (11:30 ص – 1:00 م).", "bot", {label:"افتح جدول الفاينال ←", run:function(){ openTab("f"); }});
     return;
   }
-
-  // 8. Greeting
-  if(/اهلا|سلام|هاي|ازيك|صباح|مساء|wendy|ويندي|لمون/.test(q)){
-    lmnAddMsg("أهلاً يا صديقي! أنا <strong>Wendy</strong> 🦋 اسألني عن أي مادة (مثلاً: *شكل امتحان رواية*) أو ابعتلي رقم جلوسك وهطلعلك لجنتك فوراً!", "bot");
+  if(/منهج|مقرر|شكل|درجات/.test(q)){
+    lmnAddMsg("كل تفاصيل المنهج وشكل الامتحان للـ 9 مواد مرتبة بنفس ترتيب جدول الفاينال.", "bot", {label:"افتح المنهج وشكل الامتحان ←", run:function(){ openTab("m"); }});
     return;
   }
 
-  // Fallback
-  lmnAddMsg("مش متأكد قصدك إيه بالظبط 🦋 جرب تكتب اسم مادة زي <strong>رواية</strong> أو <strong>دراسات لغوية</strong>، أو اكتب رقم جلوسك (مثلاً <strong>1255</strong>)، أو اسألني <strong>إيه الامتحان الجاي؟</strong>", "bot", {
-    label:"تصفح المنهج وشكل الامتحان ←",
-    run:function(){ openTab("m"); }
-  });
+  // 10. Leader / Contact / Ashraf
+  if(/اشرف|ليدر|ادمن|واتس|رقم|تواصل/.test(q)){
+    lmnAddMsg("تقدر تتواصل مع <strong>أشرف ليدر الدفعة</strong> مباشرة على واتساب من الزر ده أو من زر الواتساب الثابت في الموقع يا صديقي!", "bot", offTopicAction);
+    return;
+  }
+
+  // 11. Greeting
+  if(/^(اهلا|سلام|هاي|ازيك|ازاي|عامل\s*اي|عامله\s*اي|اخبارك|صباح|مساء|hi|hello|hey|wendy|ويندي|السلام)/.test(q)){
+    lmnAddMsg("أهلاً يا صديقي! أنا <strong>Wendy</strong> 🦋 اسألني عن أي مادة (مثلاً: <strong>شكل امتحان رواية</strong>) أو ابعتلي رقم جلوسك وهطلعلك لجنتك فوراً!", "bot");
+    return;
+  }
+
+  // 12. If Cloudflare Worker (Gemini) is connected, ask Gemini for ANY other question!
+  if(lmnIsGibberish(raw)){
+    lmnAddMsg("ده كلام ملوش علاقة بالقسم ولا المذاكرة! لو عندك سؤال أنا مش قادر أساعدك فيه كلم <strong>أشرف ليدر الدفعة</strong> على واتساب — هتلاقي لينك الواتساب في الموقع يا صديقي!", "bot", offTopicAction);
+    return;
+  }
+  if(WENDY_API_URL){
+    lmnAskRemote(raw, function(){
+      lmnAddMsg("ده كلام ملوش علاقة بالقسم ولا المذاكرة! لو عندك سؤال أنا مش قادر أساعدك فيه كلم <strong>أشرف ليدر الدفعة</strong> على واتساب — هتلاقي لينك الواتساب في الموقع يا صديقي!", "bot", offTopicAction);
+    });
+    return;
+  }
+  lmnAddMsg("ده كلام ملوش علاقة بالقسم ولا المذاكرة! لو عندك سؤال أنا مش قادر أساعدك فيه كلم <strong>أشرف ليدر الدفعة</strong> على واتساب — هتلاقي لينك الواتساب في الموقع يا صديقي!", "bot", offTopicAction);
 }
 
 function openLamonaChat(){
