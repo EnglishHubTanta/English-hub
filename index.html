@@ -1218,6 +1218,45 @@ html[data-theme="dark"] .lmn-feats span{color:var(--gold-bright)}
 .lmn-typing i:nth-child(3){animation-delay:.36s}
 @keyframes lmnDot{0%,80%,100%{transform:scale(.6);opacity:.45}40%{transform:scale(1);opacity:1}}
 
+
+/* Ended vs next exam states (approved 2026-12-30) */
+@keyframes ehNextBlink{
+  0%,100%{box-shadow:0 0 0 2px var(--alert-line);border-color:var(--alert-line);background:var(--surface)}
+  50%{box-shadow:0 0 0 3px var(--alert),0 0 22px 4px var(--alert-line);border-color:var(--alert);background:var(--alert-soft)}
+}
+@keyframes ehDotBlink{0%,100%{opacity:1}50%{opacity:.15}}
+.item-card.is-next{
+  border-color:var(--alert);
+  background:var(--alert-soft);
+  animation:ehNextBlink 1s ease-in-out infinite;
+}
+.item-card.is-next .date-tile{background:var(--alert);color:#fff;border-color:transparent}
+.badge.next{background:var(--alert);color:#fff}
+.badge.next .blink-dot{width:8px;height:8px;border-radius:50%;background:#fff;animation:ehDotBlink 1s ease-in-out infinite}
+.item-card.is-ended{position:relative;background:var(--bg-soft);border-color:var(--line-2);opacity:.92}
+.item-card.is-ended .item-title{color:var(--mut)}
+.item-card.is-ended .item-dr{color:var(--mut)}
+.item-card.is-ended .date-tile{background:var(--bg-soft);border-color:var(--line-2);color:var(--mut)}
+.item-card.is-ended::after{
+  content:"انتهى \2713";position:absolute;top:64px;left:14px;transform:rotate(-8deg);
+  border:2px solid var(--alert);color:var(--alert);border-radius:8px;padding:1px 9px;
+  font-size:13px;font-weight:900;background:var(--surface);opacity:.85;pointer-events:none;
+}
+.badge.ended{background:var(--bg-soft);color:var(--mut);border:1px solid var(--line-2)}
+.bcard.done-card{background:var(--bg-soft);border-color:var(--line-2);opacity:.92}
+.bcard.done-card .bcard-body h3{color:var(--mut)}
+.bcard.done-card .bcard-body p{color:var(--mut)}
+.bcard.done-card .bstatus.done{display:none}
+.bcard.done-card::after{
+  content:"انتهى \2713";position:absolute;top:16px;left:16px;transform:rotate(-8deg);
+  border:2px solid var(--alert);color:var(--alert);border-radius:8px;padding:1px 9px;
+  font-size:13px;font-weight:900;background:var(--surface);opacity:.9;pointer-events:none;
+}
+.archive-banner{background:var(--bg-soft);border-color:var(--line-2);color:var(--mut)}
+.archive-banner .ic{background:var(--alert-soft);color:var(--alert)}
+@media (prefers-reduced-motion:reduce){
+  .item-card.is-next,.badge.next .blink-dot{animation:none}
+}
 </style>
 </head>
 <body>
@@ -1903,8 +1942,21 @@ function getNextExam(){
   return null;
 }
 
+var lastNextId = null;
+var examTimer = null;
 function updateCountdown(){
   var nx = getNextExam();
+  var nxId = nx ? nx.id : null;
+  if(lastNextId !== null && nxId !== lastNextId && typeof renderView === "function"
+     && typeof state !== "undefined" && state.tab === "f"){
+    renderView();
+  }
+  lastNextId = nxId;
+  if(examTimer) clearTimeout(examTimer);
+  if(nx){
+    var msLeft = new Date(nx.iso).getTime() + 90*60*1000 - Date.now() + 500;
+    if(msLeft > 0) examTimer = setTimeout(updateCountdown, msLeft);
+  }
   var heroSub = document.getElementById("heroCountdownSub");
   var spotTag = document.getElementById("spotTag");
   var spotTitle = document.getElementById("spotTitle");
@@ -2199,8 +2251,9 @@ function renderView(){
     } else {
       html += '<div class="cards-grid">' + filtered.map(function(x){
         var isNext = nx && nx.id === x.id;
+        var isEnded = new Date(x.iso).getTime() + 90*60*1000 <= Date.now();
         var isDone = !!doneMap[x.id];
-        return '<article class="item-card' + (isNext ? " is-next" : "") + (isDone ? " is-checked" : "") + '">' +
+        return '<article class="item-card' + (isNext ? " is-next" : "") + (isEnded ? " is-ended" : "") + (isDone ? " is-checked" : "") + '">' +
           '<div class="exam-row">' +
             '<div class="date-tile"><span class="d-num">' + x.num + '</span><span class="d-mon">' + x.mon + '</span><span class="d-day">' + x.day + '</span></div>' +
             '<div class="item-main">' +
@@ -2212,7 +2265,7 @@ function renderView(){
                 '<button type="button" class="chk-btn' + (isDone?" done":"") + '" data-done="' + x.id + '">' + ICONS.chk + '<span>' + (isDone ? "تمت المراجعة" : "علّم كمُراجَع") + '</span></button>' +
               '</div>' +
               '<div class="badges">' +
-                (isNext ? '<span class="badge next">الامتحان القادم</span>' : '') +
+                (isEnded ? '<span class="badge ended">\u2713 انتهى</span>' : (isNext ? '<span class="badge next"><span class="blink-dot"></span>الامتحان القادم</span>' : '')) +
                 '<span class="badge time">' + ICONS.clk + ' 11:30 ص – 1:00 م</span>' +
                 '<span class="badge ' + (x.type==="mcq"?"mcq":"essay") + '">' + esc(x.sys) + '</span>' +
               '</div>' +
