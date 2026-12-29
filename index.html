@@ -1380,6 +1380,25 @@ html[data-theme="dark"] .syl-subs button.on{background:var(--surface-2);color:va
 html[data-theme="dark"] .item-card.acc-open .det-btn{background:var(--surface-2);border-color:var(--line-2);color:var(--ink)}
 .item-card.acc-open .det-btn .chev{animation:none;transform:rotate(180deg)}
 @media (prefers-reduced-motion:reduce){.det-btn .chev{animation:none}}
+
+/* Palette override: calm identity wins over the old navy/gold palette */
+html[data-palette]{
+  --bg:#F7F6F2;--bg-soft:#F0EEE8;--surface:#FFFFFF;--surface-2:#FBFAF7;
+  --ink:#15161A;--ink-2:#3C3A35;--mut:#75726A;--line:#E8E5DC;--line-2:#DAD7CC;
+  --brand:#15161A;--brand-2:#2A2B31;--brand-soft:#EEF2FE;--brand-glow:rgba(29,78,215,.12);
+  --gold:#1D4ED7;--gold-bright:#3B6FE0;--gold-soft:#EEF2FE;--gold-line:rgba(29,78,215,.30);
+  --mcq:#1D4ED7;--mcq-soft:#EEF2FE;--hero-gold:#1D4ED7;--nav-bg:rgba(247,246,242,.88);
+}
+html[data-theme="dark"][data-palette]{
+  --bg:#101114;--bg-soft:#17181C;--surface:#1A1B1F;--surface-2:#1F2025;
+  --ink:#F7F6F2;--ink-2:#D8D5CC;--mut:#9A978D;--line:#2A2B31;--line-2:#3A3B42;
+  --brand:#2F5FE0;--brand-2:#3B6FE0;--brand-soft:#1B2748;--brand-glow:rgba(91,141,239,.20);
+  --gold:#5B8DEF;--gold-bright:#7FA6F5;--gold-soft:#1B2748;--gold-line:rgba(91,141,239,.35);
+  --mcq:#7FA6F5;--mcq-soft:#1B2748;--hero-gold:#7FA6F5;--nav-bg:rgba(16,17,20,.88);
+}
+/* Ended subjects: red line through the title */
+.item-card.is-ended .item-title,.bcard.done-card h3{
+  text-decoration:line-through;text-decoration-color:var(--alert);text-decoration-thickness:2px}
 </style>
 </head>
 <body>
