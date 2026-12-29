@@ -1369,6 +1369,17 @@ html[data-theme="dark"] .syl-subs button.on{background:var(--surface-2);color:va
   .bento{grid-template-columns:1fr 1fr}
   .bcard.seat-card{grid-column:1/-1}
 }
+
+/* Big animated details button */
+@keyframes ehBounce{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+.det-btn{margin-top:12px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--gold-soft);border:1.5px solid var(--gold-line);color:var(--gold);
+  border-radius:13px;padding:10px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+.det-btn .chev{display:inline-flex;animation:ehBounce 1.2s ease-in-out infinite}
+.item-card.acc-open .det-btn{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+html[data-theme="dark"] .item-card.acc-open .det-btn{background:var(--surface-2);border-color:var(--line-2);color:var(--ink)}
+.item-card.acc-open .det-btn .chev{animation:none;transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.det-btn .chev{animation:none}}
 </style>
 </head>
 <body>
@@ -2512,9 +2523,9 @@ function renderView(){
               '</div>' +
             '</div>' +
             '<button type="button" class="chk-btn' + (isDone?" done":"") + '" data-done="' + x.id + '">' + ICONS.chk + '<span>' + (isDone ? "خلصت المادة" : "تمت المذاكرة") + '</span></button>' +
-            '<button type="button" class="acc-btn" data-acc="' + x.id + '" aria-label="عرض تفاصيل المادة">⌄</button>' +
           '</div>' +
           '<div class="syl-body"' + (accOpen ? "" : " hidden") + '>' + subsBar + blocksHtml + splitHtml + '</div>' +
+          '<button type="button" class="det-btn" data-acc="' + x.id + '"><span>' + (accOpen ? "إخفاء التفاصيل" : "إظهار التفاصيل") + '</span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>' +
         '</article>';
       }).join("") + '</div>';
     }
@@ -2532,9 +2543,9 @@ function renderView(){
         '<div style="display:flex;align-items:flex-start;gap:11px">' +
           '<span class="badge num">' + (i+1) + '</span>' +
           '<div style="flex:1;min-width:0"><h3 class="item-title">' + esc(x[0]) + '</h3><div class="item-dr">' + esc(x[1]) + '</div></div>' +
-          '<button type="button" class="acc-btn" data-sheet="' + i + '" aria-label="عرض المطلوب">⌄</button>' +
         '</div>' +
         '<p class="item-desc sheet-desc"' + (shOpen ? "" : " hidden") + '><strong>المطلوب:</strong> ' + esc(x[2]) + '</p>' +
+        '<button type="button" class="det-btn" data-sheet="' + i + '"><span>' + (shOpen ? "إخفاء التفاصيل" : "إظهار التفاصيل") + '</span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>' +
       '</article>';
     }).join("") + '</div>';
   }
