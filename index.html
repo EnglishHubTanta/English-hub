@@ -1270,6 +1270,105 @@ html[data-theme="dark"] .lmn-feats span{color:var(--gold-bright)}
 @media (prefers-reduced-motion:reduce){
   .spotlight.is-next,.spotlight.is-next .spot-tag::before{animation:none}
 }
+
+/* ===== Calm redesign (approved preview) ===== */
+:root{
+  --bg:#F7F6F2;--bg-soft:#F0EEE8;--surface:#FFFFFF;--surface-2:#FBFAF7;
+  --ink:#15161A;--ink-2:#3C3A35;--mut:#75726A;--line:#E8E5DC;--line-2:#DAD7CC;
+  --brand:#15161A;--brand-2:#2A2B31;--brand-soft:#EEF2FE;--brand-glow:rgba(29,78,215,.14);
+  --gold:#1D4ED7;--gold-bright:#3B6FE0;--gold-soft:#EEF2FE;--gold-line:rgba(29,78,215,.30);
+  --mcq:#1D4ED7;--mcq-soft:#EEF2FE;--essay:#8A5A12;--essay-soft:#FBF2DF;
+  --hero-1:#15161A;--hero-2:#1D1E24;--hero-3:#101114;--hero-gold:#7FA6F5;
+  --shadow-sm:none;--shadow-md:0 10px 28px -20px rgba(21,22,26,.35);--shadow-lg:0 18px 40px -24px rgba(21,22,26,.45);
+  --nav-bg:rgba(247,246,242,.88);
+}
+html[data-theme="dark"]{
+  --bg:#101114;--bg-soft:#17181C;--surface:#1A1B1F;--surface-2:#1F2025;
+  --ink:#F7F6F2;--ink-2:#D8D5CC;--mut:#9A978D;--line:#2A2B31;--line-2:#3A3B42;
+  --brand:#2F5FE0;--brand-2:#3B6FE0;--brand-soft:#1B2748;--brand-glow:rgba(91,141,239,.22);
+  --gold:#5B8DEF;--gold-bright:#7FA6F5;--gold-soft:#1B2748;--gold-line:rgba(91,141,239,.35);
+  --mcq:#7FA6F5;--mcq-soft:#1B2748;--nav-bg:rgba(16,17,20,.88);
+}
+body{background:var(--bg)}
+.wrap{max-width:760px}
+.topbar{background:var(--nav-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand-mark{background:transparent!important;box-shadow:none!important;width:auto!important;height:auto!important}
+.live-pill{background:var(--surface);border:1px solid var(--line);color:var(--mut)}
+/* Hero: quiet header, no stats wall */
+.hero{background:transparent!important;box-shadow:none!important;border:0!important;color:var(--ink);padding:22px 4px 6px!important}
+.hero-pattern{display:none}
+.hero .eyebrow{color:var(--mut);letter-spacing:.22em}
+.hero-title{color:var(--ink);font-size:32px!important;margin:6px 0 0}
+.hero-title span{color:var(--gold)}
+.gold-rule{background:var(--gold);width:44px;height:3px;border-radius:99px;margin:10px 0}
+.hero-desc{color:var(--mut);font-size:14.5px;line-height:1.9;max-width:560px}
+.hero-stats{display:none!important}
+/* Home progress strip */
+.home-prog{display:flex;align-items:center;gap:10px;margin:14px 2px 0;font-size:12.5px;color:var(--mut)}
+.home-prog .hp-track{flex:1;height:6px;border-radius:99px;background:var(--bg-soft);overflow:hidden}
+.home-prog .hp-fill{height:100%;background:var(--gold);border-radius:99px;transition:width .4s ease}
+/* Section tiles */
+.sec-label{margin-top:22px}
+.bento{gap:10px}
+.bcard{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:none;text-align:right}
+.bcard:hover{border-color:var(--line-2);transform:none}
+.bicon{background:var(--gold-soft)!important;color:var(--gold)!important;border-radius:11px}
+.bcard h3{font-size:15px;margin:8px 0 2px}
+.bcard-body p{font-size:12.5px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+.bcard-foot{font-size:11.5px;color:var(--mut);margin-top:8px}
+.bstatus{background:var(--bg-soft)!important;color:var(--mut)!important;border:1px solid var(--line)}
+.bcard.seat-card{border-color:var(--gold-line)}
+.bcard.done-card{background:var(--bg-soft)}
+/* Floating buttons: icon only */
+.wa{width:46px;height:46px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center}
+.wa span{display:none}
+.lmn-fab{padding:4px;border-radius:50%;border-width:1.5px}
+.lmn-fab-txt{display:none!important}
+.lmn-fab img{width:38px;height:38px}
+/* Detail views */
+.view-head h1{font-size:20px}
+.view-head p{font-size:13px;color:var(--mut)}
+.cards-grid{gap:10px}
+.item-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:none}
+.item-title{font-size:15.5px}
+.item-dr{font-size:12.5px;color:var(--mut)}
+.prog-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:none}
+.seg-tabs{background:var(--bg-soft);border:1px solid var(--line)}
+.seg-tab.active{background:var(--ink);color:var(--bg)}
+html[data-theme="dark"] .seg-tab.active{background:var(--surface-2);color:var(--ink)}
+.search-box{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.chip-btn{background:var(--surface);border:1px solid var(--line)}
+.chip-btn.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* Syllabus accordion + sub tabs */
+.acc-btn{background:none;border:0;cursor:pointer;color:var(--mut);font-size:17px;line-height:1;padding:6px 4px;transition:transform .2s;flex:none}
+.item-card.acc-open .acc-btn{transform:rotate(180deg)}
+.syl-body{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.syl-body[hidden]{display:none}
+.syl-subs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.syl-subs button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 13px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--ink-2)}
+.syl-subs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+html[data-theme="dark"] .syl-subs button.on{background:var(--surface-2);color:var(--ink)}
+.syl-block{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;line-height:1.9}
+.chk-btn{font-size:11.5px;padding:6px 10px;border-radius:999px}
+/* Finals timeline */
+.finals-list{position:relative;padding-inline-start:26px}
+.finals-list::before{content:"";position:absolute;inset-inline-start:8px;top:14px;bottom:14px;width:2px;background:var(--line);border-radius:2px}
+.finals-list .item-card{position:relative}
+.finals-list .item-card::before{content:"";position:absolute;inset-inline-start:-25px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:3px solid var(--line-2);z-index:1}
+.finals-list .item-card.is-next::before{border-color:var(--alert);background:var(--alert);animation:ehDotBlink 1.1s ease-in-out infinite}
+.finals-list .item-card.is-ended .item-title{text-decoration:line-through;text-decoration-color:var(--alert);text-decoration-thickness:1.5px}
+.finals-list .ratio-wrap{display:none}
+.date-tile{background:var(--bg-soft);border:1px solid var(--line);color:var(--ink)}
+.item-card.is-next .date-tile{background:var(--alert);color:#fff;border-color:transparent}
+/* Sheets accordion */
+.sheet-desc[hidden]{display:none}
+.archive-banner{border-radius:14px}
+.dedication{color:var(--mut)}
+@media (max-width:560px){
+  .hero-title{font-size:27px!important}
+  .bento{grid-template-columns:1fr 1fr}
+  .bcard.seat-card{grid-column:1/-1}
+}
 </style>
 </head>
 <body>
@@ -1277,7 +1376,7 @@ html[data-theme="dark"] .lmn-feats span{color:var(--gold-bright)}
 <header class="topbar">
   <div class="topbar-in">
     <button class="brand-mini" id="goHomeTop" type="button" aria-label="الرئيسية">
-      <span class="brand-mark">EH</span>
+      <span class="brand-mark"><svg width="30" height="26" viewBox="0 0 232 204" aria-hidden="true"><path d="M0 0h170v41H41v40h162v42H41v40h129v41H0z" fill="currentColor"/><circle cx="203" cy="102" r="28" fill="#1D4ED7"/></svg></span>
       <span class="brand-txt">
         <strong class="latin">ENGLISH HUB</strong>
         <small>آداب طنطا · الفرقة الثانية</small>
@@ -1345,6 +1444,8 @@ html[data-theme="dark"] .lmn-feats span{color:var(--gold-bright)}
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
       </button>
     </div>
+
+    <div class="home-prog" id="homeProg"></div>
 
     <div class="sec-label">
       <h2>الأقسام الرئيسية</h2>
@@ -1938,7 +2039,7 @@ document.getElementById("themeBtn").addEventListener("click", function(){
 });
 
 // State
-var state = { tab: null, finalFilter: "all", query: "", childSub: "children", openPanels: {}, seatQuery: "" };
+var state = { tab: null, finalFilter: "all", query: "", childSub: "children", openPanels: {}, seatQuery: "", openSyl: "__next", sylSub: {}, openSheet: null };
 
 function getDoneCount(){
   var c = 0;
@@ -2025,6 +2126,11 @@ function updateHeroProgress(){
 function renderBento(){
   var nav = document.getElementById("bentoNav");
   var c = getDoneCount();
+  var hp = document.getElementById("homeProg");
+  if(hp){
+    hp.innerHTML = '<span>جاهزية المذاكرة</span><div class="hp-track"><div class="hp-fill" style="width:' +
+      Math.round((c / SYLLABUS.length) * 100) + '%"></div></div><span>' + c + ' / ' + SYLLABUS.length + ' مواد</span>';
+  }
   nav.innerHTML = TABS.map(function(t){
     var metaTxt = t.id === "m" ? ("أنجزت " + c + " من 9 مواد") : t.meta;
     return '<button type="button" class="bcard ' + t.cls + '" data-tab="' + t.id + '">' +
@@ -2264,7 +2370,7 @@ function renderView(){
     if(!filtered.length){
       html += '<div class="empty">مفيش مواد مطابقة للبحث ده.</div>';
     } else {
-      html += '<div class="cards-grid">' + filtered.map(function(x){
+      html += '<div class="cards-grid finals-list">' + filtered.map(function(x){
         var isNext = nx && nx.id === x.id;
         var isEnded = new Date(x.iso).getTime() + 90*60*1000 <= Date.now();
         var isDone = !!doneMap[x.id];
@@ -2315,7 +2421,20 @@ function renderView(){
         var isDone = !!doneMap[x.id];
         var fin = FINALS.filter(function(f){ return f.id === x.id; })[0];
         var isEnded = fin && new Date(fin.iso).getTime() + 90*60*1000 <= Date.now();
+        var openId = state.openSyl === "__next" ? (nx ? nx.id : null) : state.openSyl;
+        var accOpen = !!q || openId === x.id;
+        function blockCat(b){
+          if((b.lbl || "").indexOf("شكل") > -1) return "exam";
+          if(b.imp || b.qa || b.terms) return "imp";
+          return "syl";
+        }
+        var cats = {syl:0, exam:0, imp:0};
+        (x.blocks || []).forEach(function(b){ cats[blockCat(b)]++; });
+        if(x.splitTabs) cats.imp++;
+        var activeSub = state.sylSub[x.id] || "syl";
+        if(!cats[activeSub]) activeSub = cats.syl ? "syl" : (cats.exam ? "exam" : "imp");
         var blocksHtml = (x.blocks || []).map(function(b, bi){
+          if(!q && blockCat(b) !== activeSub) return "";
           var pk = x.id + "_b" + bi;
           var isOpen = !!state.openPanels[pk];
           var inner = '<div class="syl-lbl">' + esc(b.lbl) + (b.badge ? '<span class="inline-badge">' + esc(b.badge) + '</span>' : '') + '</div>';
@@ -2355,7 +2474,7 @@ function renderView(){
 
         // Split tabs for Children's Literature / Detective Fiction
         var splitHtml = "";
-        if(x.splitTabs){
+        if(x.splitTabs && (q || activeSub === "imp")){
           var activeTab = x.splitTabs.filter(function(st){ return st.key === state.childSub; })[0] || x.splitTabs[0];
           var spk = x.id + "_sub_" + activeTab.key;
           var spOpen = !!state.openPanels[spk];
@@ -2377,7 +2496,11 @@ function renderView(){
             '</div>';
         }
 
-        return '<article data-sid="' + x.id + '" class="item-card' + (isEnded ? " is-ended syl-ended" : "") + (isDone ? " is-checked" : "") + '">' +
+        var subsBar = q ? "" : '<div class="syl-subs">' +
+          [["syl","المنهج"],["exam","شكل الامتحان"],["imp","المهم"]].filter(function(t){ return cats[t[0]] > 0; }).map(function(t){
+            return '<button type="button" data-sylsub="' + x.id + ':' + t[0] + '" class="' + (activeSub === t[0] ? "on" : "") + '">' + t[1] + '</button>';
+          }).join("") + '</div>';
+        return '<article data-sid="' + x.id + '" class="item-card' + (isEnded ? " is-ended syl-ended" : "") + (isDone ? " is-checked" : "") + (accOpen ? " acc-open" : "") + '">' +
           '<div class="item-head">' +
             '<div style="display:flex;align-items:flex-start;gap:11px;min-width:0">' +
               '<span class="badge num">' + (i+1) + '</span>' +
@@ -2387,8 +2510,9 @@ function renderView(){
               '</div>' +
             '</div>' +
             '<button type="button" class="chk-btn' + (isDone?" done":"") + '" data-done="' + x.id + '">' + ICONS.chk + '<span>' + (isDone ? "خلصت المادة" : "تمت المذاكرة") + '</span></button>' +
+            '<button type="button" class="acc-btn" data-acc="' + x.id + '" aria-label="عرض تفاصيل المادة">⌄</button>' +
           '</div>' +
-          blocksHtml + splitHtml +
+          '<div class="syl-body"' + (accOpen ? "" : " hidden") + '>' + subsBar + blocksHtml + splitHtml + '</div>' +
         '</article>';
       }).join("") + '</div>';
     }
@@ -2401,12 +2525,14 @@ function renderView(){
     html += '<div class="archive-banner"><span class="ic">' + ICONS.chk + '</span><span>تسليم الشيتات خلص ووقته عدّى، كل شيت اتسلّم في معاد الشفوي بتاعه.</span></div>';
     html += '<div class="toolbar"><div class="search-box">' + ICONS.srch + '<input type="search" id="searchInp" placeholder="ابحث في الشيتات..." value="' + esc(state.query) + '"></div></div>';
     html += '<div class="cards-grid">' + fltS.map(function(x, i){
-      return '<article class="item-card">' +
+      var shOpen = !!q || state.openSheet === i;
+      return '<article class="item-card' + (shOpen ? " acc-open" : "") + '">' +
         '<div style="display:flex;align-items:flex-start;gap:11px">' +
           '<span class="badge num">' + (i+1) + '</span>' +
-          '<div><h3 class="item-title">' + esc(x[0]) + '</h3><div class="item-dr">' + esc(x[1]) + '</div>' +
-          '<p class="item-desc"><strong>المطلوب:</strong> ' + esc(x[2]) + '</p></div>' +
+          '<div style="flex:1;min-width:0"><h3 class="item-title">' + esc(x[0]) + '</h3><div class="item-dr">' + esc(x[1]) + '</div></div>' +
+          '<button type="button" class="acc-btn" data-sheet="' + i + '" aria-label="عرض المطلوب">⌄</button>' +
         '</div>' +
+        '<p class="item-desc sheet-desc"' + (shOpen ? "" : " hidden") + '><strong>المطلوب:</strong> ' + esc(x[2]) + '</p>' +
       '</article>';
     }).join("") + '</div>';
   }
@@ -2484,6 +2610,29 @@ function renderView(){
     btn.addEventListener("click", function(){
       var key = btn.getAttribute("data-rm");
       state.openPanels[key] = !state.openPanels[key];
+      renderView();
+    });
+  });
+  box.querySelectorAll("[data-acc]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.getAttribute("data-acc");
+      var cur = state.openSyl === "__next" ? (getNextExam() ? getNextExam().id : null) : state.openSyl;
+      state.openSyl = cur === id ? null : id;
+      renderView();
+    });
+  });
+  box.querySelectorAll("[data-sylsub]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var parts = btn.getAttribute("data-sylsub").split(":");
+      state.sylSub[parts[0]] = parts[1];
+      state.openSyl = parts[0];
+      renderView();
+    });
+  });
+  box.querySelectorAll("[data-sheet]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var idx = parseInt(btn.getAttribute("data-sheet"), 10);
+      state.openSheet = state.openSheet === idx ? null : idx;
       renderView();
     });
   });
