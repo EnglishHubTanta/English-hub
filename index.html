@@ -1257,6 +1257,19 @@ html[data-theme="dark"] .lmn-feats span{color:var(--gold-bright)}
 @media (prefers-reduced-motion:reduce){
   .item-card.is-next,.badge.next .blink-dot{animation:none}
 }
+
+/* Next-exam spotlight blinks red too; syllabus ended cards stay readable */
+.spotlight.is-next{border-color:var(--alert);animation:ehNextBlink 1s ease-in-out infinite}
+.spotlight.is-next::before{background:linear-gradient(180deg,var(--alert),var(--alert-line))}
+.spotlight.is-next .spot-tag{background:var(--alert);color:#fff;border-color:transparent}
+.spotlight.is-next .spot-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:ehDotBlink 1s ease-in-out infinite}
+.spotlight.is-next .spot-cta{background:var(--alert);box-shadow:0 10px 20px -10px var(--alert-line)}
+.spotlight.is-next .cd-box{border-color:var(--alert-line)}
+.item-card.is-ended .badge.num{background:var(--bg-soft);color:var(--mut);border:1px solid var(--line-2)}
+.item-card.syl-ended::after{content:none}
+@media (prefers-reduced-motion:reduce){
+  .spotlight.is-next,.spotlight.is-next .spot-tag::before{animation:none}
+}
 </style>
 </head>
 <body>
@@ -1948,7 +1961,7 @@ function updateCountdown(){
   var nx = getNextExam();
   var nxId = nx ? nx.id : null;
   if(lastNextId !== null && nxId !== lastNextId && typeof renderView === "function"
-     && typeof state !== "undefined" && state.tab === "f"){
+     && typeof state !== "undefined" && (state.tab === "f" || state.tab === "m")){
     renderView();
   }
   lastNextId = nxId;
@@ -1957,6 +1970,8 @@ function updateCountdown(){
     var msLeft = new Date(nx.iso).getTime() + 90*60*1000 - Date.now() + 500;
     if(msLeft > 0) examTimer = setTimeout(updateCountdown, msLeft);
   }
+  var spotBox = document.getElementById("spotlight");
+  if(spotBox) spotBox.classList.toggle("is-next", !!nx);
   var heroSub = document.getElementById("heroCountdownSub");
   var spotTag = document.getElementById("spotTag");
   var spotTitle = document.getElementById("spotTitle");
@@ -2298,6 +2313,8 @@ function renderView(){
     } else {
       html += '<div class="cards-grid">' + fltM.map(function(x, i){
         var isDone = !!doneMap[x.id];
+        var fin = FINALS.filter(function(f){ return f.id === x.id; })[0];
+        var isEnded = fin && new Date(fin.iso).getTime() + 90*60*1000 <= Date.now();
         var blocksHtml = (x.blocks || []).map(function(b, bi){
           var pk = x.id + "_b" + bi;
           var isOpen = !!state.openPanels[pk];
@@ -2360,13 +2377,13 @@ function renderView(){
             '</div>';
         }
 
-        return '<article data-sid="' + x.id + '" class="item-card' + (isDone ? " is-checked" : "") + '">' +
+        return '<article data-sid="' + x.id + '" class="item-card' + (isEnded ? " is-ended syl-ended" : "") + (isDone ? " is-checked" : "") + '">' +
           '<div class="item-head">' +
             '<div style="display:flex;align-items:flex-start;gap:11px;min-width:0">' +
               '<span class="badge num">' + (i+1) + '</span>' +
               '<div>' +
                 '<h3 class="item-title">' + esc(x.subj) + '</h3>' +
-                '<div class="item-dr">' + esc(x.dr) + (x.dateNote ? ' · <span style="color:var(--mut);font-weight:600">' + esc(x.dateNote) + '</span>' : '') + '</div>' +
+                '<div class="item-dr">' + esc(x.dr) + (x.dateNote ? ' · <span style="color:var(--mut);font-weight:600">' + esc(x.dateNote) + '</span>' : '') + (isEnded ? ' <span class="badge ended">\u2713 انتهى</span>' : '') + '</div>' +
               '</div>' +
             '</div>' +
             '<button type="button" class="chk-btn' + (isDone?" done":"") + '" data-done="' + x.id + '">' + ICONS.chk + '<span>' + (isDone ? "خلصت المادة" : "تمت المذاكرة") + '</span></button>' +
