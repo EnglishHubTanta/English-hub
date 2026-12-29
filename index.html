@@ -1299,7 +1299,7 @@ body{background:var(--bg)}
 .hero-pattern{display:none}
 .hero .eyebrow{color:var(--mut);letter-spacing:.22em}
 .hero-title{color:var(--ink);font-size:32px!important;margin:6px 0 0}
-.hero-title span{color:var(--gold)}
+.hero-title span{color:var(--gold)!important}
 .gold-rule{background:var(--gold);width:44px;height:3px;border-radius:99px;margin:10px 0}
 .hero-desc{color:var(--mut);font-size:14.5px;line-height:1.9;max-width:560px}
 .hero-stats{display:none!important}
@@ -2424,6 +2424,7 @@ function renderView(){
         var openId = state.openSyl === "__next" ? (nx ? nx.id : null) : state.openSyl;
         var accOpen = !!q || openId === x.id;
         function blockCat(b){
+          if((b.lbl || "").indexOf("المنهج") === 0) return "syl";
           if((b.lbl || "").indexOf("شكل") > -1) return "exam";
           if(b.imp || b.qa || b.terms) return "imp";
           return "syl";
@@ -2496,7 +2497,8 @@ function renderView(){
             '</div>';
         }
 
-        var subsBar = q ? "" : '<div class="syl-subs">' +
+        var catCount = (cats.syl?1:0) + (cats.exam?1:0) + (cats.imp?1:0);
+        var subsBar = (q || catCount < 2) ? "" : '<div class="syl-subs">' +
           [["syl","المنهج"],["exam","شكل الامتحان"],["imp","المهم"]].filter(function(t){ return cats[t[0]] > 0; }).map(function(t){
             return '<button type="button" data-sylsub="' + x.id + ':' + t[0] + '" class="' + (activeSub === t[0] ? "on" : "") + '">' + t[1] + '</button>';
           }).join("") + '</div>';
