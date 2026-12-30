@@ -1,0 +1,659 @@
+{
+ "version": 1,
+ "updatedAt": "2026-12-30",
+ "updateNote": "أول نسخة من بيانات التطبيق",
+ "sheets": [
+  [
+   "دراسات لغوية",
+   "د.فاطمة توكل",
+   "طباعة أول 20 صفحة من الشيت وش وضهر مع الحل، ولو سؤال مخدناهوش حله من أي مصدر عادي"
+  ],
+  [
+   "مسرحية",
+   "د.سعيد الجوهري",
+   "طباعة صفحات 2/3/4/5 من الكتاب مع الحل"
+  ],
+  [
+   "رواية",
+   "د.سعيد الجوهري",
+   "طباعة صفحات 3/4/5/6 من الكتاب مع الحل"
+  ],
+  [
+   "أدب الأطفال، أدب بوليسي",
+   "د.أمل حمزة",
+   "طباعة الشيت كامل مع الحل"
+  ],
+  [
+   "أدب وحضارة كلاسيكية",
+   "د.مي عباس + د.ممدوح المصري",
+   "مقال من صفحة واحدة عن العصر الهلنستي + مقال من صفحة واحدة عن العصر الروماني. في كل عصر لازم تذكر: الجوانب الأدبية والفلسفية والخصائص الثقافية وأهم كتاب العصر. صفحة واحدة كفاية بجرامر سليم وكلام مفهوم، الكتابة باليد أو على الكمبيوتر"
+  ],
+  [
+   "شعر",
+   "د.منال عبد السلام",
+   "طباعة الشيت كامل (تم حل المشكلة على الموقع) + حل سؤال واحد فقط"
+  ],
+  [
+   "تاريخ مصر",
+   "د.خالد غازي + د.وجيه أبو حمزة",
+   "تجميع جميع التورايخ من الكتابين وكتابتهم بشكل يدوي، ومتقلقش في pdf ع الجروب فيه كل التواريخ دي المطلوب منك تنقلها زي ما هي بشكل يدوي"
+  ],
+  [
+   "علم النفس العام",
+   "د.خالد الفخراني",
+   "طباعة الشيت كامل مع الحل"
+  ],
+  [
+   "المجتمع المصري المعاصر",
+   "د.إنجي خيرت",
+   "طباعة الأسئلة الموجودة في الكتاب بعد كل فصل (أول 4 فصول) + الحل"
+  ]
+ ],
+ "oral": [
+  [
+   "الأحد 13-12-2026",
+   [
+    [
+     "9:30 – 10:30",
+     "دراسات لغوية",
+     "قراءة",
+     "د/ فاطمة توكل + أ/ محمد نجم + د/ مي عباس",
+     "أ/ هالة الجندي - أ/ سارة الحسيني - أ/ روان فرج",
+     ""
+    ],
+    [
+     "10:30 – 11:30",
+     "شعر + مسرحية + رواية",
+     "قراءة في الـ 3 مواد",
+     "د/ منال عبد السلام + أ/ سعيد الجوهري + د/ سارة الشيخ",
+     "أ/ هالة الجندي - أ/ سارة الحسيني - أ/ روان فرج",
+     ""
+    ]
+   ]
+  ],
+  [
+   "الاثنين 14-12-2026",
+   [
+    [
+     "12 – 1",
+     "أدب وحضارة كلاسيكية",
+     "قراءة",
+     "أ/ ممدوح المصري + د/ مي عباس + د/ هاني حلمي",
+     "أ/ شيماء سبع - أ/ سارة الحسيني - أ/ إسراء حسن",
+     "معاد معدل"
+    ]
+   ]
+  ],
+  [
+   "الثلاثاء 15-12-2026",
+   [
+    [
+     "9:30 – 10:30",
+     "أدب أطفال / أدب بوليسي (اختياري)",
+     "قراءة",
+     "د/ أمل حمزة + أ/ عبد الجواد النادي + د/ هاني حلمي",
+     "أ/ هبة نجيب - أ/ إسراء حسن - أ/ روان فرج",
+     ""
+    ]
+   ]
+  ],
+  [
+   "الخميس 17-12-2026",
+   [
+    [
+     "9:30 – 10:30",
+     "المجتمع المصري المعاصر",
+     "أسئلة (الفصل الثاني فقط)",
+     "د/ إنجي خيرت + أ/ رانيا الكيلاني + أ/ سيد جاب الله",
+     "أ/ محمد حسام - أ/ أمنية الشيمي",
+     ""
+    ],
+    [
+     "10:30 – 11:30",
+     "تاريخ مصر (حديث ومعاصر)",
+     "أسئلة من PDF التواريخ اللي على الجروب اللي هو هو نفس PDF الشيت",
+     "د/ وجيه أبو حمزة + د/ خالد غازي + د/ علاء عرابي + د/ أسماء أبو خضرة",
+     "أ/ محمد حسام - أ/ أمنية الشيمي",
+     ""
+    ],
+    [
+     "11:30 – 12:30",
+     "علم النفس العام",
+     "أسئلة",
+     "أ/ خالد الفخراني + أ/ أحمد إسماعيل + أ/ أميرة الدق",
+     "أ/ محمد حسام - أ/ أمنية الشيمي",
+     ""
+    ]
+   ]
+  ]
+ ],
+ "finals": [
+  {
+   "id": "classic",
+   "day": "السبت",
+   "num": "26",
+   "mon": "ديسمبر",
+   "iso": "2026-12-26T11:30:00+02:00",
+   "subj": "أدب وحضارة كلاسيكية",
+   "dr": "د.مي عباس + د.ممدوح المصري",
+   "sys": "70% مقالي + 30% اختيار من متعدد (MCQ)",
+   "type": "mixed"
+  },
+  {
+   "id": "ling",
+   "day": "الإثنين",
+   "num": "28",
+   "mon": "ديسمبر",
+   "iso": "2026-12-28T11:30:00+02:00",
+   "subj": "دراسات لغوية",
+   "dr": "د.فاطمة توكل",
+   "sys": "70% مقالي + 30% اختيار من متعدد (MCQ)",
+   "type": "mixed"
+  },
+  {
+   "id": "psych",
+   "day": "الأربعاء",
+   "num": "30",
+   "mon": "ديسمبر",
+   "iso": "2026-12-30T11:30:00+02:00",
+   "subj": "علم النفس العام",
+   "dr": "د.خالد الفخراني",
+   "sys": "MCQ فقط",
+   "type": "mcq"
+  },
+  {
+   "id": "poetry",
+   "day": "السبت",
+   "num": "2",
+   "mon": "يناير",
+   "iso": "2027-01-02T11:30:00+02:00",
+   "subj": "شعر",
+   "dr": "د.منال عبد السلام",
+   "sys": "70% مقالي + 30% اختيار من متعدد (MCQ)",
+   "type": "mixed"
+  },
+  {
+   "id": "history",
+   "day": "الإثنين",
+   "num": "4",
+   "mon": "يناير",
+   "iso": "2027-01-04T11:30:00+02:00",
+   "subj": "تاريخ مصر (حديث ومعاصر)",
+   "dr": "د.خالد غازي + د.وجيه أبو حمزة",
+   "sys": "MCQ فقط",
+   "type": "mcq"
+  },
+  {
+   "id": "drama",
+   "day": "السبت",
+   "num": "9",
+   "mon": "يناير",
+   "iso": "2027-01-09T11:30:00+02:00",
+   "subj": "مسرحية",
+   "dr": "د.سعيد الجوهري",
+   "sys": "70% مقالي + 30% اختيار من متعدد (MCQ)",
+   "type": "mixed"
+  },
+  {
+   "id": "novel",
+   "day": "الإثنين",
+   "num": "11",
+   "mon": "يناير",
+   "iso": "2027-01-11T11:30:00+02:00",
+   "subj": "رواية",
+   "dr": "د.سعيد الجوهري",
+   "sys": "70% مقالي + 30% اختيار من متعدد (MCQ)",
+   "type": "mixed"
+  },
+  {
+   "id": "society",
+   "day": "الأربعاء",
+   "num": "13",
+   "mon": "يناير",
+   "iso": "2027-01-13T11:30:00+02:00",
+   "subj": "المجتمع المصري المعاصر",
+   "dr": "د.إنجي خيرت",
+   "sys": "MCQ فقط",
+   "type": "mcq"
+  },
+  {
+   "id": "child",
+   "day": "السبت",
+   "num": "16",
+   "mon": "يناير",
+   "iso": "2027-01-16T11:30:00+02:00",
+   "subj": "أدب أطفال / أدب بوليسي",
+   "dr": "د.أمل حمزة",
+   "sys": "70% مقالي + 30% اختيار من متعدد (MCQ)",
+   "type": "mixed"
+  }
+ ],
+ "syllabus": [
+  {
+   "id": "classic",
+   "subj": "أدب وحضارة كلاسيكية",
+   "dr": "د.مي عباس + د.ممدوح المصري",
+   "dateNote": "السبت 26 ديسمبر",
+   "blocks": [
+    {
+     "lbl": "جزء د. مي عباس",
+     "text": "لحد صفحة 44."
+    },
+    {
+     "lbl": "شكل امتحان د. مي (مقالي — 36 درجة + MCQ)",
+     "text": "سؤال مقالي واحد بـ 36 درجة (هيجيلك 3 مواضيع تختار منهم سؤال واحد فقط) + أسئلة اختيار من متعدد (MCQ).",
+     "imp": true,
+     "readMoreLabel": "عرض أسئلة المقال (3 مواضيع)",
+     "qa": [
+      {
+       "q": "ONLY ONE of the following essay questions (36 marks):",
+       "a": "Choose one of the three topics below:"
+      },
+      {
+       "q": "1. Plato's Attitude Towards Poetry",
+       "a": "Discuss Plato’s attitude towards poetry and the reasons behind his decision to exclude poets from his ideal Republic. Explain his major objections to poetry and the challenge he poses to literary theory."
+      },
+      {
+       "q": "2. Aristotle's Concept of Mimesis & Plot",
+       "a": "Discuss Aristotle’s concept of mimesis and his theory of plot in the Poetics. Explain how Aristotle redefines imitation and why he considers plot the most important element of tragedy, referring to the principles of unity, necessity, probability, and inevitability."
+      },
+      {
+       "q": "3. Aristotle's Theory of Tragic Character & Catharsis",
+       "a": "Discuss Aristotle’s theory of tragic character and catharsis in the Poetics. Explain the four qualities of the ideal tragic hero, the concept of hamartia, and the different interpretations of catharsis as purgation, purification, and clarification."
+      }
+     ]
+    },
+    {
+     "lbl": "جزء د. ممدوح المصري",
+     "text": "من صفحة 6 لـ 31 + من صفحة 74 لـ 82 + من صفحة 97 لـ 103."
+    },
+    {
+     "lbl": "شكل امتحان د. ممدوح",
+     "text": "أسئلة اختيار من متعدد (MCQ) و Complete فقط — بدون مقالي."
+    }
+   ]
+  },
+  {
+   "id": "ling",
+   "subj": "دراسات لغوية",
+   "dr": "د.فاطمة توكل",
+   "dateNote": "الإثنين 28 ديسمبر",
+   "blocks": [
+    {
+     "lbl": "المنهج",
+     "text": "خلصنا البرغماتية (عبارة عن ملف واحد بس موجود في جروب د. فاطمة مفيش غيره)."
+    },
+    {
+     "lbl": "شكل الامتحان",
+     "text": "5 أسئلة اختيار من متعدد (MCQ) + 7 تعريفات (كل تعريف بـ 5 درجات).",
+     "imp": true
+    },
+    {
+     "lbl": "أهم 16 تعريف (أول 7 مهمين جداً ★)",
+     "terms": [
+      [
+       "Speech acts",
+       true
+      ],
+      [
+       "Pragmatics",
+       true
+      ],
+      [
+       "Register",
+       true
+      ],
+      [
+       "Expressives",
+       true
+      ],
+      [
+       "The cooperative principle",
+       true
+      ],
+      [
+       "Irony",
+       true
+      ],
+      [
+       "Declaratives",
+       true
+      ],
+      [
+       "Diglossia",
+       false
+      ],
+      [
+       "Schemata",
+       false
+      ],
+      [
+       "Discourse markers",
+       false
+      ],
+      [
+       "Maxims of politeness",
+       false
+      ],
+      [
+       "Locutionary act",
+       false
+      ],
+      [
+       "Illocutionary act",
+       false
+      ],
+      [
+       "Perlocutionary act",
+       false
+      ],
+      [
+       "Direct and indirect speech act",
+       false
+      ],
+      [
+       "Commissives",
+       false
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "psych",
+   "subj": "علم النفس العام",
+   "dr": "د.خالد الفخراني",
+   "dateNote": "الأربعاء 30 ديسمبر",
+   "blocks": [
+    {
+     "lbl": "المنهج",
+     "text": "أول 4 فصول — MCQ فقط.",
+     "imp": true,
+     "badge": "التركيز على الفصل 2 و 3 (مهمين)"
+    }
+   ]
+  },
+  {
+   "id": "poetry",
+   "subj": "شعر",
+   "dr": "د.منال عبد السلام",
+   "dateNote": "السبت 2 يناير",
+   "blocks": [
+    {
+     "lbl": "المنهج",
+     "text": "أول 112 صفحة من الكتاب."
+    },
+    {
+     "lbl": "جزء المقالي (30 درجة)",
+     "imp": true,
+     "text": "على قصيدتين من العصر الإليزابيثي (Elizabethan Age): واحدة لـ Thomas Wyatt والتانية لـ Edmund Spenser. في نقطة مشتركة بين القصيدتين هتعمل مقارنة: ده كتب عنها إزاي وده كتب عنها إزاي. المطلوب: فقرة (Paragraph) واحدة لكل قصيدة بجرامر سليم وخط حلو."
+    },
+    {
+     "lbl": "جزء الاختياري (20 درجة — 5 أسئلة MCQ)",
+     "bullets": [
+      "سؤال على قصيدة My Mistress’ Eyes — William Shakespeare",
+      "سؤال على قصيدة I am a Little World — John Donne",
+      "سؤال على قصيدة The Flea — John Donne",
+      "سؤالين على مقدمة Metaphysical Poetry"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "history",
+   "subj": "تاريخ مصر (حديث ومعاصر)",
+   "dr": "د.خالد غازي + د.وجيه أبو حمزة",
+   "dateNote": "الإثنين 4 يناير",
+   "blocks": [
+    {
+     "lbl": "أهم الموضوعات من الكتابين (MCQ فقط)",
+     "imp": true,
+     "text": "باقي الأحداث مرّ عليها مرور سريع مش أكتر، لكن الموضوعات دي هي الأهم:",
+     "arChips": [
+      "معركة إمبابة",
+      "ديوان القاهرة",
+      "الديوان العام",
+      "محكمة القضايا",
+      "المجمع العلمي المصري",
+      "الإجراءات الصحية",
+      "اتفاقية العريش",
+      "معركة عين شمس",
+      "حملة فريزر",
+      "سياسة محمد علي الداخلية",
+      "اتفاقية لندن",
+      "مصطفى كامل",
+      "محمد فريد",
+      "ثورة 1919",
+      "دستور 1923",
+      "وزارة الوفد",
+      "مصطفى النحاس",
+      "وزارة محمد محمود"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "drama",
+   "subj": "مسرحية",
+   "dr": "د.سعيد الجوهري",
+   "dateNote": "السبت 9 يناير",
+   "blocks": [
+    {
+     "lbl": "المنهج",
+     "text": "لحد آخر مسرحية أوثيلو (Othello) — لحد صفحة 258."
+    },
+    {
+     "lbl": "شكل الامتحان",
+     "imp": true,
+     "text": "20 سؤال اختيار من متعدد (MCQ) كل سؤال بدرجة واحدة + المقالي: 3 أسئلة تختار منهم 2، وهما عن الشخصيات دي:",
+     "terms": [
+      [
+       "Othello",
+       true
+      ],
+      [
+       "Desdemona",
+       true
+      ],
+      [
+       "Iago",
+       true
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "novel",
+   "subj": "رواية",
+   "dr": "د.سعيد الجوهري",
+   "dateNote": "الإثنين 11 يناير",
+   "blocks": [
+    {
+     "lbl": "المنهج",
+     "text": "أول 88 صفحة من الكتاب."
+    },
+    {
+     "lbl": "شكل الامتحان",
+     "imp": true,
+     "text": "20 سؤال اختيار من متعدد (MCQ) كل سؤال بدرجة واحدة + المقالي: سؤالين تختار منهم 1 (أو 3 تختار منهم 2)، وهما عن:",
+     "terms": [
+      [
+       "Joseph",
+       true
+      ],
+      [
+       "Adams",
+       true
+      ]
+     ],
+     "note": "احفظ الاتنين وخليك في السليم!"
+    }
+   ]
+  },
+  {
+   "id": "society",
+   "subj": "المجتمع المصري المعاصر",
+   "dr": "د.إنجي خيرت",
+   "dateNote": "الأربعاء 13 يناير",
+   "blocks": [
+    {
+     "lbl": "المنهج",
+     "text": "أول 4 فصول — MCQ فقط.",
+     "imp": true,
+     "badge": "ركزوا على الفصل الثاني (مهم)"
+    }
+   ]
+  },
+  {
+   "id": "child",
+   "subj": "أدب أطفال / أدب بوليسي (اختياري)",
+   "dr": "د.أمل حمزة",
+   "dateNote": "السبت 16 يناير",
+   "blocks": [
+    {
+     "lbl": "مصادر المذاكرة",
+     "text": "مش محتاج تعرف فين في الكتاب: افتح جروب التلجرام هتلاقي الدكتورة باعتة PDF لكل مادة ملخص كل حاجة + نزلت محاضرات على تيمز فيها حل الشيتات ومراجعة سريعة."
+    },
+    {
+     "lbl": "شكل الامتحان (لكل مادة)",
+     "imp": true,
+     "text": "15 سؤال اختيار من متعدد (MCQ) كل سؤال بدرجة + 7 أسئلة مقالية إجبارية كل سؤال بـ 5 درجات."
+    }
+   ],
+   "splitTabs": [
+    {
+     "key": "children",
+     "label": "أدب الأطفال",
+     "readMoreLabel": "عرض أسئلة أدب الأطفال المقالية وإجاباتها (9 أسئلة)",
+     "qa": [
+      {
+       "q": "1. What is symbolism? Explain its function in a literary work.",
+       "a": "Symbolism is a literary device in which objects, colours, characters, or places represent deeper meanings. It helps writers express abstract ideas and emotions. It also adds depth to the literary work and reinforces its central themes."
+      },
+      {
+       "q": "2. Define Children's Literature and explain its main functions.",
+       "a": "Children's Literature refers to literary works written primarily for children. Its main functions are to educate, entertain, and develop children's imagination. It also teaches moral values and promotes emotional and social development."
+      },
+      {
+       "q": "3. What is the difference between first-person and third-person narration?",
+       "a": "First-person narration presents the story through a character who uses pronouns such as I and my. Third-person narration presents the story through an external narrator who uses pronouns such as he, she, and they. First-person narration offers a personal perspective, while third-person narration may provide a broader perspective."
+      },
+      {
+       "q": "4. Define conflict and explain its role in developing the plot.",
+       "a": "Conflict is the struggle or difficulty faced by a character in a literary work. It may be internal, occurring within the character, or external, involving other characters or outside forces. Conflict creates tension, motivates characters, and moves the plot towards its climax and resolution."
+      },
+      {
+       "q": "5. What is a fable? Mention its main characteristic.",
+       "a": "A fable is a short fictional story that usually features animals with human qualities. Its main characteristic is that it communicates a moral lesson. The Tortoise and the Hare is a well-known example of a fable."
+      },
+      {
+       "q": "6. What is the setting? Discuss its role in Children's Literature.",
+       "a": "Setting refers to the time and place in which a story occurs. It creates the atmosphere and influences the characters and events. In Children's Literature, setting also encourages imagination and introduces children to different environments."
+      },
+      {
+       "q": "7. What is characterization? Briefly distinguish between direct and indirect characterization.",
+       "a": "Characterization is the technique through which a writer develops and reveals a character's personality. Direct characterization explicitly describes the character's qualities. Indirect characterization reveals these qualities through the character's actions, speech, thoughts, and interactions."
+      },
+      {
+       "q": "8. What is the role of imagination in Children's Literature?",
+       "a": "Imagination enables children to explore fictional and magical worlds. It develops creativity, curiosity, and independent thinking. It also helps children understand unfamiliar experiences and develop empathy."
+      },
+      {
+       "q": "9. What is the theme of a literary work? Explain its importance.",
+       "a": "Theme is the central idea or underlying meaning of a literary work. It is developed through characters, events, and conflicts. Themes such as friendship, courage, and honesty help children understand important human values."
+      }
+     ]
+    },
+    {
+     "key": "detective",
+     "label": "أدب بوليسي",
+     "readMoreLabel": "عرض أسئلة الأدب البوليسي المقالية وإجاباتها (9 أسئلة)",
+     "qa": [
+      {
+       "q": "1. What is a red herring? Give an example.",
+       "a": "A red herring is a misleading clue that distracts the reader from the truth. It encourages the reader to suspect the wrong person or follow an incorrect explanation. For example, a bloodstained coat belonging to an innocent character may lead the reader to suspect that character of murder."
+      },
+      {
+       "q": "2. Explain the role of the detective in detective fiction.",
+       "a": "The detective is the central character responsible for solving the mystery. The detective examines clues, questions suspects, and uses logical reasoning to discover the truth. The detective also guides the reader through the investigation."
+      },
+      {
+       "q": "3. What is meant by a locked-room mystery?",
+       "a": "A locked-room mystery is a type of detective story in which a crime occurs under seemingly impossible circumstances. The crime usually takes place in a room that appears to be securely locked from the inside. The detective must discover how the crime was committed."
+      },
+      {
+       "q": "4. Write a short note on the role of suspense in detective literature.",
+       "a": "Suspense is the feeling of tension and uncertainty that keeps the reader interested in the story. It is created through mysterious events, unexpected developments, and the gradual revelation of clues. Suspense encourages the reader to continue reading to discover the truth."
+      },
+      {
+       "q": "5. What is a clue, and why is it important in detective fiction?",
+       "a": "A clue is a piece of information that helps the detective solve a mystery. It may take the form of a physical object, a witness's statement, or a suspicious action. Clues connect different events and gradually lead to the solution of the crime."
+      },
+      {
+       "q": "6. Explain the importance of deductive reasoning in solving mysteries.",
+       "a": "Deductive reasoning is the process of reaching logical conclusions from available facts and evidence. The detective uses it to connect clues, eliminate suspects, and identify the criminal. It is essential because it makes the final solution logical and convincing."
+      },
+      {
+       "q": "7. What are the main characteristics of a detective story?",
+       "a": "A detective story usually centres on a crime or a mysterious event that requires investigation. Its main elements include a detective, suspects, clues, red herrings, and suspense. The story generally ends with the discovery and explanation of the truth."
+      },
+      {
+       "q": "8. What is the difference between a suspect and a criminal?",
+       "a": "A suspect is a person who is believed to have possibly committed a crime. A criminal is the person who has actually committed the crime. In detective fiction, several suspects may appear guilty before the real criminal is identified."
+      },
+      {
+       "q": "9. Discuss the role of the reader in solving the mystery in detective literature.",
+       "a": "The reader plays an active role in examining clues and identifying possible suspects. The reader uses logical reasoning to develop theories and distinguish genuine clues from misleading ones. This involvement makes detective fiction an intellectual and entertaining experience."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "committees": [
+  {
+   "min": 1201,
+   "max": 1218,
+   "num": "126",
+   "type": "انتظام",
+   "loc": "الدور الأول، الطرقة أمام مدرج ( أ )"
+  },
+  {
+   "min": 1219,
+   "max": 1238,
+   "num": "127",
+   "type": "انتظام",
+   "loc": "الدور الأول مدرج ( ب )"
+  },
+  {
+   "min": 1239,
+   "max": 1258,
+   "num": "128",
+   "type": "انتظام",
+   "loc": "الدور الأول مدرج ( ب )"
+  },
+  {
+   "min": 1259,
+   "max": 1276,
+   "num": "129",
+   "type": "انتظام",
+   "loc": "الدور الأول، الطرقة أمام مدرج ( ب )"
+  },
+  {
+   "min": 1277,
+   "max": 1291,
+   "num": "130",
+   "type": "انتظام",
+   "loc": "الدور الأول الطرقة أمام مجلس الكلية"
+  },
+  {
+   "min": 5101,
+   "max": 5119,
+   "num": "131",
+   "type": "انتساب",
+   "loc": "الدور الأول الطرقة أمام مجلس الكلية"
+  }
+ ],
+ "seatUrl": "https://tdb2.tanta.edu.eg/stud_exam_info/login.aspx?id=5"
+}
